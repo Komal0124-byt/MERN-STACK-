@@ -1,0 +1,22 @@
+import requests
+
+API_KEY = "424c2234a9f6f03ea584d956ef892c86"
+
+city = input("Enter city name: ")
+
+url = f"http://api.openweathermap.org/data/2.5/weather?q={city}&appid={API_KEY}&units=metric"
+
+response = requests.get(url)
+data = response.json()
+
+if data["cod"] == 200:
+    temp = data["main"]["temp"]
+    humidity = data["main"]["humidity"]
+    weather = data["weather"][0]["description"]
+
+    print(f"\nWeather in {city}:")
+    print(f"Temperature: {temp}°C")
+    print(f"Humidity: {humidity}%")
+    print(f"Condition: {weather}")
+else:
+    print("City not found!")
